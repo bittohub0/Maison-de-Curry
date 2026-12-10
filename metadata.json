@@ -1,0 +1,6 @@
+{
+  "name": "Maison de Curry",
+  "description": "Luxury international dining and front-row Burj Khalifa views at Souk Al Bahar, Downtown Dubai. Good Times. Great Tastes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

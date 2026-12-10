@@ -1,0 +1,43 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrapOwner() {
+      return isSignedIn() && request.auth.token.email == 'bittomaurya0@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrapOwner() || (
+        isSignedIn() &&
+        firestore.exists(/databases/ai-studio-maisondecurry-f4df572b-6c74-4c7b-9e1c-bd4affd4fbdc/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidImageUpload() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|avif)');
+    }
+
+    // Safe asset folders for Maison de Curry CMS uploads
+    match /{folder}/{fileName} {
+      allow read: if folder in ['menu', 'events', 'gallery', 'private-dining'];
+      allow create, update: if folder in ['menu', 'events', 'gallery', 'private-dining']
+        && isAdmin()
+        && isValidImageUpload()
+        && fileName.size() <= 160
+        && fileName.matches('^[a-zA-Z0-9_\\-\\.]+$');
+      allow delete: if folder in ['menu', 'events', 'gallery', 'private-dining'] && isAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

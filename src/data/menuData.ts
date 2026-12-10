@@ -1,0 +1,140 @@
+import { MenuCategory, MenuItem } from '../types/restaurant';
+
+export const MENU_CATEGORIES: MenuCategory[] = [
+  {
+    id: 'salads-raw',
+    slug: 'salads-raw',
+    label: 'Salads & Raw Plates',
+    subtitle: 'Crisp seasonal produce, heirloom tomatoes, and bright international dressings.',
+    displayOrder: 1,
+    published: true,
+  },
+  {
+    id: 'signature-curries',
+    slug: 'signature-curries',
+    label: 'Global Curry Heritage',
+    subtitle: 'Contemporary interpretations tracing spice traditions across four continents.',
+    displayOrder: 2,
+    published: true,
+  },
+  {
+    id: 'farinaceous-grills',
+    slug: 'farinaceous-grills',
+    label: 'Farinaceous & Grills',
+    subtitle: 'Handcrafted risottos, fresh pastas, and signature grill plates.',
+    displayOrder: 3,
+    published: true,
+  },
+  {
+    id: 'beverages',
+    slug: 'beverages',
+    label: 'Curated Beverages',
+    subtitle: 'House-crafted cocktails, mocktails, and pairing selections.',
+    displayOrder: 4,
+    published: true,
+  },
+];
+
+export const MENU_ITEMS: MenuItem[] = [
+  {
+    id: 'burrata-salad',
+    name: 'Burrata Salad',
+    category: 'salads-raw',
+    description:
+      'Creamy artisanal burrata paired with heirloom tomatoes, house tomato jam, and vibrant basil pesto.',
+    priceAed: 75,
+    priceNote: '75 AED',
+    dietary: ['Vegetarian', 'Chef Selection'],
+    featured: true,
+    image: '/src/assets/images/dish_burrata_salad_1796727081217.jpg',
+    isPriceVerified: true,
+  },
+  {
+    id: 'lobster-risotto',
+    name: 'Lobster Risotto',
+    category: 'farinaceous-grills',
+    description:
+      'Signature lobster risotto infused with fragrant jungle curry and a rich vegetable sofrito.',
+    priceAed: null,
+    priceNote: 'Price verified at venue',
+    dietary: ['Seafood', 'Chef Selection'],
+    featured: true,
+    image: '/src/assets/images/dish_lobster_risotto_1796727082055.jpg',
+    isPriceVerified: false,
+  },
+  {
+    id: 'rogan-josh-bologneise',
+    name: 'Rogan Josh Bologneise',
+    category: 'signature-curries',
+    description:
+      'Maison de Curry’s signature Rogan Josh spice profile woven into a rich, slow-simmered bologneise.',
+    priceAed: null,
+    priceNote: 'Price verified at venue',
+    dietary: ['Signature Spice', 'Chef Selection'],
+    featured: true,
+    image: '/src/assets/images/dish_rogan_josh_1796727082175.jpg',
+    isPriceVerified: false,
+  },
+  {
+    id: 'pomelo-salad',
+    name: 'Pomelo Salad',
+    category: 'salads-raw',
+    description:
+      'Refreshing citrus-forward salad crafted with pomelo segments and bright Asian-inspired aromatics.',
+    priceAed: null,
+    priceNote: 'Price verified at venue',
+    dietary: ['Vegetarian', 'Gluten-Free Option'],
+    featured: false,
+    isPriceVerified: false,
+  },
+  {
+    id: 'beetroot-salad',
+    name: 'Beetroot Salad',
+    category: 'salads-raw',
+    description:
+      'Roasted beetroot medley balanced with refined seasonal accents from the Maison de Curry cold kitchen.',
+    priceAed: null,
+    priceNote: 'Price verified at venue',
+    dietary: ['Vegetarian', 'Gluten-Free Option'],
+    featured: false,
+    isPriceVerified: false,
+  },
+  {
+    id: 'caesar-salad',
+    name: 'Caesar Salad',
+    category: 'salads-raw',
+    description:
+      'Classic tableside-inspired Caesar preparation tailored to the restaurant’s contemporary international menu.',
+    priceAed: null,
+    priceNote: 'Price verified at venue',
+    dietary: [],
+    featured: false,
+    isPriceVerified: false,
+  },
+  {
+    id: 'house-rogan-josh',
+    name: 'Signature House Rogan Josh',
+    category: 'signature-curries',
+    description:
+      'Aromatic Kashmiri-inspired curry slow-braised with warm whole spices and refined contemporary balance.',
+    priceAed: null,
+    priceNote: 'Price verified at venue',
+    dietary: ['Signature Spice', 'Gluten-Free Option'],
+    featured: false,
+    image: '/src/assets/images/dish_rogan_josh_1796727082175.jpg',
+    isPriceVerified: false,
+  },
+  {
+    id: 'curated-beverage-program',
+    name: 'Curated Beverage & Happy Hour Selection',
+    category: 'beverages',
+    description:
+      'House cocktails, zero-proof botanical infusions, and sommelier-selected pours served daily with Happy Hour from 1:00 PM to 6:00 PM.',
+    priceAed: null,
+    priceNote: 'Full beverage list & pricing verified at venue',
+    dietary: [],
+    featured: false,
+    seasonal: true,
+    isPriceVerified: false,
+  },
+];

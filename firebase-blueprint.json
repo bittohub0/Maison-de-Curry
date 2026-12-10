@@ -1,0 +1,274 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Maison de Curry administrator profile stored in /admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "editor"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "MenuCategory": {
+      "title": "MenuCategory",
+      "description": "Dining menu category for Maison de Curry.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 400 },
+        "displayOrder": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "displayOrder", "published", "createdAt", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Menu dish or beverage record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 4, "maxLength": 600 },
+        "categoryId": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 6 },
+        "priceNote": { "type": "string", "maxLength": 120 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "modelUrl": { "type": "string", "maxLength": 1000 },
+        "dietaryLabels": { "type": "array" },
+        "allergens": { "type": "array" },
+        "available": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "categoryId", "currency", "available", "featured", "published", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "RestaurantEvent": {
+      "title": "RestaurantEvent",
+      "description": "Published, recurring, or archived restaurant event.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "subtitle": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "scheduleLabel": { "type": "string", "maxLength": 160 },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["recurring", "upcoming", "past", "template"] },
+        "packageInfo": { "type": "string", "maxLength": 1000 },
+        "highlights": { "type": "array" },
+        "bookingUrl": { "type": "string", "maxLength": 1000 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "description", "status", "published", "createdAt", "updatedAt"]
+    },
+    "GalleryAsset": {
+      "title": "GalleryAsset",
+      "description": "Gallery photograph metadata backed by Firebase Storage or local verified assets.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "imageUrl": { "type": "string", "minLength": 4, "maxLength": 1000 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "caption": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "enum": ["Food", "Interior", "Terrace", "Events", "Atmosphere"] },
+        "altText": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "displayOrder": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "imageUrl", "category", "altText", "displayOrder", "featured", "published", "createdAt", "updatedAt"]
+    },
+    "PrivateDiningRoom": {
+      "title": "PrivateDiningRoom",
+      "description": "Private dining space configuration.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "setting": { "type": "string", "enum": ["Indoor", "Terrace", "Full Venue"] },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "capacity": { "type": "number" },
+        "capacityLabel": { "type": "string", "maxLength": 140 },
+        "isCapacityVerified": { "type": "boolean" },
+        "facilities": { "type": "array" },
+        "suitableOccasions": { "type": "array" },
+        "published": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "setting", "description", "capacityLabel", "published", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "GuestEnquiry": {
+      "title": "GuestEnquiry",
+      "description": "Private dining, event, or contact enquiry submitted by a guest.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "eventDate": { "type": "string", "maxLength": 40 },
+        "guestCount": { "type": "number" },
+        "enquiryType": { "type": "string", "enum": ["contact", "private-dining", "event"] },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2500 },
+        "status": { "type": "string", "enum": ["pending", "contacted", "resolved"] },
+        "adminNotes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "enquiryType", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified guest review moderated by administrators.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "reviewText": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "rating": { "type": "number" },
+        "source": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "sourceUrl": { "type": "string", "maxLength": 1000 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "reviewText", "rating", "source", "approved", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global business settings, hours, social links, legal notices, and booking URL.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "hoursWeekday": { "type": "string", "maxLength": 120 },
+        "hoursWeekend": { "type": "string", "maxLength": 120 },
+        "instagramUrl": { "type": "string", "maxLength": 500 },
+        "reservationUrl": { "type": "string", "maxLength": 500 },
+        "footerNote": { "type": "string", "maxLength": 400 },
+        "privacyPolicyNotice": { "type": "string", "maxLength": 4000 },
+        "termsNotice": { "type": "string", "maxLength": 4000 },
+        "ownerApproved": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "address", "phone", "email", "reservationUrl", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative action log.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "collectionName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "documentId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "collectionName", "summary", "createdAt"]
+    },
+    "TableReservation": {
+      "title": "TableReservation",
+      "description": "In-app guest table reservation submitted through Maison de Curry.",
+      "type": "object",
+      "properties": {
+        "bookingReference": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "guestName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "guestEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "guestPhone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "partySize": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "seating": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "timeSlot": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "preferredDate": { "type": "string", "minLength": 8, "maxLength": 40 },
+        "specialNotes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "seated", "cancelled"] },
+        "adminNotes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bookingReference",
+        "guestName",
+        "guestEmail",
+        "guestPhone",
+        "partySize",
+        "seating",
+        "timeSlot",
+        "preferredDate",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin role registry."
+    },
+    "/menuCategories/{categoryId}": {
+      "schema": { "$ref": "#/entities/MenuCategory" },
+      "description": "Menu categories."
+    },
+    "/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Menu dishes and beverages."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/RestaurantEvent" },
+      "description": "Restaurant recurring, upcoming, past, and template events."
+    },
+    "/gallery/{imageId}": {
+      "schema": { "$ref": "#/entities/GalleryAsset" },
+      "description": "Gallery image records."
+    },
+    "/privateDining/{roomId}": {
+      "schema": { "$ref": "#/entities/PrivateDiningRoom" },
+      "description": "Private dining spaces."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/GuestEnquiry" },
+      "description": "Guest contact, private dining, and event enquiries."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Verified and moderated guest testimonials."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Site-wide business contact, hours, booking URL, and legal copy."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit log of admin mutations."
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/TableReservation" },
+      "description": "In-app guest table reservations with private PII isolated to administrators."
+    }
+  }
+}
